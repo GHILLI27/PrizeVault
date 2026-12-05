@@ -1,0 +1,56 @@
+=== VAULT 1: impersonation ===
+[t+    0m] create 1
+[t+    0m] B squat aurora.html FIRST REGISTER_REJECTED_NO_WALLET
+[t+    0m] A register aurora REGISTERED_1
+[t+    0m] B wrong host ERROR: Project URL must start with https://prizevault-regression.vercel.app/subs/
+[t+    0m] B register copy REGISTERED_2
+[t+    0m] B register again ERROR: This wallet already registered
+[t+    9m] check RESULTS_PUBLISHED_CLAIMS_OPEN
+[t+    9m] B claim 1 CLAIM_REJECTED_NOT_LISTED
+[t+    9m] B claim 2 CLAIM_REJECTED_NOT_LISTED
+[t+    9m] A claim 2 (wrong place) CLAIM_REJECTED_NOT_THIS_PLACE
+[t+    9m] A claim 1 PRIZE_PAID_PLACE_1
+[t+    9m] sent ('0xaed00d6312a143c0871d9c1fbef1550c8ff14813', 3000000000000000000)
+[t+   30m] close 2000000000000000000 ('0xaed00d6312a143c0871d9c1fbef1550c8ff14813', 2000000000000000000)
+=== VAULT 2: outage ===
+[t+  100m] A register REGISTERED_1
+[t+  107m] check (404) INVALID_PAGE_RETRY_LATER
+[t+  110m] check (404) INVALID_PAGE_RETRY_LATER
+[t+  111m] check (404) INVALID_PAGE_RETRY_LATER
+[t+  112m] check (404) INVALID_PAGE_RETRY_LATER
+[t+  113m] check (network down) UNREACHABLE_RETRY_LATER
+[t+  114m] check (garbage AI) UNPARSEABLE_RETRY_LATER
+[t+  114m] state JUDGING failed 6 clean 0
+[t+  118m] check (page back) RESULTS_PUBLISHED_CLAIMS_OPEN
+[t+  130m] A claim during outage CLAIM_RETRY_LATER_UNREACHABLE
+[t+  130m] claim_end moved by min: 7.0
+[t+  135m] A claim during outage CLAIM_RETRY_LATER_UNREACHABLE
+[t+  144m] A claim during outage (near cap) CLAIM_RETRY_LATER_UNREACHABLE
+[t+  144m] claim_end - base (min, cap 15): 15.0
+[t+  147m] A claim after outage (original window 133 long gone) PRIZE_PAID_PLACE_1 [('0xaed00d6312a143c0871d9c1fbef1550c8ff14813', 2000000000000000000)]
+=== VAULT 3: fallback duplicates ===
+[t+  200m] A register nova REGISTERED_1
+[t+  200m] B register nova-dup REGISTERED_2
+[t+  200m] B name mismatch ERROR: This wallet already registered
+[t+  208m] early check NOT_YET_RETRY_LATER_0_OF_3
+[t+  210m] check NOT_YET_RETRY_LATER_1_OF_3
+[t+  211m] check NOT_YET_RETRY_LATER_2_OF_3
+[t+  212m] check NO_RESULTS_VERIFY_ENTRIES
+[t+  212m] B verify FIRST ENTRY_VERIFIED
+[t+  212m] A verify ENTRY_VERIFIED
+[t+  212m] B verify again ERROR: Duplicate of an earlier registered entry
+[t+  212m] groups 1 claim_end at min 220.0
+[t+  212m] group {"owner": "0xaed00d6312a143c0871d9c1fbef1550c8ff14813", "idx": 1}
+[t+  221m] B share ERROR: Only verified teams can claim a share
+[t+  221m] A share 2000000000000000000 [('0xaed00d6312a143c0871d9c1fbef1550c8ff14813', 2000000000000000000)]
+[t+  221m] A share again ERROR: Share already claimed
+[t+  240m] close 0
+=== extra: not-in-gallery / no-repo ===
+[t+  300m] A name not on page REGISTER_REJECTED_NAME_NOT_ON_PAGE
+[t+  300m] B register copy REGISTERED_1
+[t+  306m] NOT_YET_RETRY_LATER_1_OF_3
+[t+  308m] NOT_YET_RETRY_LATER_2_OF_3
+[t+  309m] NO_RESULTS_VERIFY_ENTRIES
+[t+  309m] B verify unlisted copy VERIFY_REJECTED_NOT_IN_GALLERY
+[t+  330m] close (no groups) 1000000000000000000
+AI calls 42
